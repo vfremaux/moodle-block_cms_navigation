@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2025011400;
+$plugin->version = 2015071000;
 $plugin->requires = 2022041900;
 $plugin->maturity = MATURITY_RC;
 $plugin->component = 'block_cms_navigation';
-$plugin->release = '4.5.0 (Build 2025011400)';
+$plugin->release = '4.1.0 (Build 2015071000)';
 $plugin->dependencies = ['local_cms' => '2014031000'];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0001';
+$plugin->codeincrement = '4.1.0001';
