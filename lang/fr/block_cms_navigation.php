@@ -30,6 +30,7 @@ $string['backtocourse'] = 'Retour au cours';
 $string['blockname'] = 'Navigation CMS';
 $string['blocktitle'] = 'Volume CMS';
 $string['pluginname'] = 'Volume CMS';
+$string['pluginname_help'] = 'Pour gérer des pages de contenus statiques au niveau système, ou cours. ';
 $string['forceglobal'] = 'Utiliser les menus du site';
 $string['reorder'] = 'Réordonner';
 $string['manageitems'] = 'Gérer les eléments';

@@ -30,6 +30,7 @@ $string['backtocourse'] = 'Back to course';
 $string['blockname'] = 'CMS';
 $string['blocktitle'] = 'CMS Volume';
 $string['pluginname'] = 'CMS Volume';
+$string['pluginname_help'] = 'A bloc allowing writing and publishing content pages (micro CMS) at system or course level.';
 $string['forceglobal'] = 'Force using site level menus';
 $string['reorder'] = 'Reorder';
 $string['choosemenu'] = 'Choose the CMS page set to publish';
