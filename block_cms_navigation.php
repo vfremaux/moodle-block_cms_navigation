@@ -37,6 +37,8 @@ class block_cms_navigation extends block_base {
     // The raw set of pages, untreed.
     private $navipages;
 
+    private $navidatapages;
+
     // Global settings for local cms plugin
     private $settings;
 
