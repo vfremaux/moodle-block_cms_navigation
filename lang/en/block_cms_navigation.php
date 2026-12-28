@@ -19,6 +19,11 @@
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['cms_navigation:addinstance'] = 'Can add an instance to course';
 $string['cms_navigation:myaddinstance'] = 'Can add an instance to My page';
 
