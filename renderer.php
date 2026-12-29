@@ -17,19 +17,30 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Block instance editing form.
  *
  * @package    block_cms_navigation
- * @category   blocks
  * @author Moodle 1.9 Janne Mikkonen
  * @author Moodle 2.x Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
+/**
+ * Block cms navigation renderer class.
+ */
 class block_cms_navigation_renderer extends plugin_renderer_base {
 
+    /**
+     * Render tree.
+     * @param mixed $parentnode
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     public function render_tree($parentnode) {
         global $CFG, $COURSE;
         static $level = 0;
@@ -59,15 +70,16 @@ class block_cms_navigation_renderer extends plugin_renderer_base {
                 if (empty($node->url)) {
                     // This is a link to a real cms page.
                     if (empty($node->pagename)) {
-                        $baseurl = new moodle_url('/local/view.php', array('pid' => $node->id));
+                        $baseurl = new moodle_url('/local/view.php', ['pid' => $node->id]);
                     } else {
                         if ($node->course > SITEID) {
-                            $baseurl = new moodle_url('/local/cms/view.php', array('id' => $node->course, 'page' => urlencode($node->pagename)));
+                            $params = ['id' => $node->course, 'page' => urlencode($node->pagename)];
+                            $baseurl = new moodle_url('/local/cms/view.php', $params);
                         } else {
                             if (!$CFG->slasharguments) {
-                                $baseurl = new moodle_url('/local/cms/view.php', array('page' => urlencode($node->pagename)));
+                                $baseurl = new moodle_url('/local/cms/view.php', ['page' => urlencode($node->pagename)]);
                             } else {
-                                $baseurl = $CFG->wwwroot.'/local/cms/view.php'.$config->virtual_path.'/'. urlencode($node->pagename);
+                                $baseurl = $CFG->wwwroot.'/local/cms/view.php'.$config->virtual_path.'/'.urlencode($node->pagename);
                             }
                         }
                     }
@@ -75,8 +87,8 @@ class block_cms_navigation_renderer extends plugin_renderer_base {
                     $baseurl = $node->url;
                 }
 
-                $target = (!empty($node->url) && !empty($node->target)) ? ' target="'. $node->target .'"' : '';
-                $str .= '<li class="'.$class.'"><a href="'.$baseurl.'"'. $target.'>'.stripslashes($node->title).'</a>'."\n";
+                $target = (!empty($node->url) && !empty($node->target)) ? ' target="'.$node->target.'"' : '';
+                $str .= '<li class="'.$class.'"><a href="'.$baseurl.'"'.$target.'>'.stripslashes($node->title).'</a>'."\n";
                 $level ++;
                 $str .= $this->render_tree($node);
                 $level--;

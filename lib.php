@@ -15,18 +15,22 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Library functions of the block_cms_navigation plugin.
+ *
  * @copyright 2015 Valery Fremaux (valery.fremaux@gmail.com)
  * @package block_cms_navigation
- * @category blocks
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * This function is not implemented in this plugin, but is needed to mark
  * the vf documentation custom volume availability.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function block_cms_navigation_supports_feature($feature) {
     assert(1);

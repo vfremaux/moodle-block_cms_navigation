@@ -22,19 +22,26 @@
  * Block instance editing form.
  *
  * @package    block_cms_navigation
- * @category   blocks
  * @author Moodle 1.9 Janne Mikkonen
  * @author Moodle 2.x Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
+/**
+ * Block cms navigation edit form class.
+ */
 class block_cms_navigation_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     */
     protected function specific_definition($mform) {
-        global $DB, $COURSE, $OUTPUT, $CFG;
+        global $DB, $COURSE, $OUTPUT;
 
         if (!empty($this->block->instance)) {
-            $config = unserialize(base64_decode($this->block->instance->configdata));
+            $config = unserialize_object(base64_decode($this->block->instance->configdata));
         } else {
             $config = false;
         }
@@ -44,12 +51,12 @@ class block_cms_navigation_edit_form extends block_edit_form {
         $mform->addElement('advcheckbox', 'config_forceglobal', get_string('forceglobal', 'block_cms_navigation'), '');
 
         if (!empty($config->forceglobal)) {
-            $menus = $DB->get_records('local_cms_navi', array('course' => SITEID));
+            $menus = $DB->get_records('local_cms_navi', ['course' => SITEID]);
         } else {
-            $menus = $DB->get_records('local_cms_navi', array('course' => $COURSE->id));
+            $menus = $DB->get_records('local_cms_navi', ['course' => $COURSE->id]);
         }
 
-        $menuoptions = array();
+        $menuoptions = [];
         if (!empty($menus)) {
             foreach ($menus as $menu) {
                 $menuoptions[$menu->id] = format_string($menu->name);
@@ -57,7 +64,7 @@ class block_cms_navigation_edit_form extends block_edit_form {
         }
         $mform->addElement('select', 'config_menu', get_string('choosemenu', 'block_cms_navigation'), $menuoptions);
 
-        $mform->addElement('text', 'config_title', get_string('menuname', 'block_cms_navigation'), array('size' => 40));
+        $mform->addElement('text', 'config_title', get_string('menuname', 'block_cms_navigation'), ['size' => 40]);
         $mform->setType('config_title', PARAM_CLEANHTML);
 
         $strmanagepages = get_string('managepages', 'block_cms_navigation');
@@ -66,8 +73,8 @@ class block_cms_navigation_edit_form extends block_edit_form {
         $pixmenus = $OUTPUT->pix_icon('menus', $strmanagemenus, 'local_cms');
         $pixpages = $OUTPUT->pix_icon('pages', $strmanagepages, 'local_cms');
 
-        $managemenuslink = new moodle_url('/local/cms/menus.php', array('course' => $COURSE->id, 'sesskey' => sesskey()));
-        $managepageslink = new moodle_url('/local/cms/pages.php', array('course' => $COURSE->id, 'sesskey' => sesskey()));
+        $managemenuslink = new moodle_url('/local/cms/menus.php', ['course' => $COURSE->id, 'sesskey' => sesskey()]);
+        $managepageslink = new moodle_url('/local/cms/pages.php', ['course' => $COURSE->id, 'sesskey' => sesskey()]);
 
         if (!empty($config->menu)) {
             $managepageslink .= '&menuid='.$config->menu;
@@ -93,9 +100,5 @@ class block_cms_navigation_edit_form extends block_edit_form {
         $mform->setExpanded('head3');
 
         $mform->addElement('html', $str);
-    }
-
-    function set_data($defaults) {
-        parent::set_data($defaults);
     }
 }

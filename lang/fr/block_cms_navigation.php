@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the block_cms_navigation plugin.
+ *
  * @package   block_cms_navigation
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,24 +26,20 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['cms_navigation:addinstance'] = 'Peut ajouter une instance au cours';
-$string['cms_navigation:myaddinstance'] = 'Peut ajouter une instance à Ma page';
-
-// Privacy
-$string['privacy:metadata'] = 'Le bloc Navigation CMS ne détient directement aucune donnée relative aux utilisateurs.';
-
-$string['backtohome'] = 'Retour à l\'accueil';
 $string['backtocourse'] = 'Retour au cours';
+$string['backtohome'] = 'Retour à l\'accueil';
 $string['blockname'] = 'Navigation CMS';
 $string['blocktitle'] = 'Volume CMS';
-$string['pluginname'] = 'Volume CMS';
-$string['pluginname_help'] = 'Pour gérer des pages de contenus statiques au niveau système, ou cours. ';
+$string['choosemenu'] = 'Choisir le menu';
+$string['cms_navigation:addinstance'] = 'Peut ajouter une instance au cours';
+$string['cms_navigation:myaddinstance'] = 'Peut ajouter une instance à Ma page';
 $string['forceglobal'] = 'Utiliser les menus du site';
-$string['reorder'] = 'Réordonner';
 $string['manageitems'] = 'Gérer les eléments';
 $string['managemenus'] = 'Gérer les menus';
 $string['managepages'] = 'Gérer les pages';
-$string['choosemenu'] = 'Choisir le menu';
 $string['menuname'] = 'Nom du bloc';
 $string['nomenus'] = 'Aucun menu dans ce site';
-
+$string['pluginname'] = 'Volume CMS';
+$string['pluginname_help'] = 'Pour gérer des pages de contenus statiques au niveau système, ou cours. ';
+$string['privacy:metadata'] = 'Le bloc Navigation CMS ne détient directement aucune donnée relative aux utilisateurs.';
+$string['reorder'] = 'Réordonner';

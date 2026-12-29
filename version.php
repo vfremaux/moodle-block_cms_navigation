@@ -20,6 +20,7 @@
  * @package    block_cms_navigation
  * @author     valery fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,4 +37,4 @@ $plugin->release = '4.5.0 (Build 2025011400)';
 $plugin->dependencies = ['local_cms' => '2014031000'];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0002';
+$plugin->codeincrement = '4.5.0004';

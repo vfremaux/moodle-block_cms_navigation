@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the block_cms_navigation plugin.
+ *
  * @package   block_cms_navigation
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,24 +26,20 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['cms_navigation:addinstance'] = 'Can add an instance to course';
-$string['cms_navigation:myaddinstance'] = 'Can add an instance to My page';
-
-// Privacy
-$string['privacy:metadata'] = 'The Audit Quiz Results block does not directly store any personal data about any user.';
-
-$string['backtohome'] = 'Back to home';
 $string['backtocourse'] = 'Back to course';
+$string['backtohome'] = 'Back to home';
 $string['blockname'] = 'CMS';
 $string['blocktitle'] = 'CMS Volume';
-$string['pluginname'] = 'CMS Volume';
-$string['pluginname_help'] = 'A bloc allowing writing and publishing content pages (micro CMS) at system or course level.';
-$string['forceglobal'] = 'Force using site level menus';
-$string['reorder'] = 'Reorder';
 $string['choosemenu'] = 'Choose the CMS page set to publish';
+$string['cms_navigation:addinstance'] = 'Can add an instance to course';
+$string['cms_navigation:myaddinstance'] = 'Can add an instance to My page';
+$string['forceglobal'] = 'Force using site level menus';
+$string['manageitems'] = 'Manage CMS items';
 $string['managemenus'] = 'Manage menus';
 $string['managepages'] = 'Manage pages';
-$string['manageitems'] = 'Manage CMS items';
 $string['menuname'] = 'Menu name';
 $string['nomenus'] = 'No CMS menu in the site';
-
+$string['pluginname'] = 'CMS Volume';
+$string['pluginname_help'] = 'A bloc allowing writing and publishing content pages (micro CMS) at system or course level.';
+$string['privacy:metadata'] = 'The Audit Quiz Results block does not directly store any personal data about any user.';
+$string['reorder'] = 'Reorder';

@@ -18,10 +18,10 @@
  * Block main class.
  *
  * @package    block_cms_navigation
- * @category   blocks
  * @author Moodle 1.9 Janne Mikkonen
  * @author Moodle 2.x Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,70 +29,115 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/local/cms/locallib.php');
 
-if (!defined('FRONTPAGECMS')) define ('FRONTPAGECMS', 29);
+if (!defined('FRONTPAGECMS')) {
+    define('FRONTPAGECMS', 29);
+}
 
+/**
+ * Block cms navigation class.
+ */
 class block_cms_navigation extends block_base {
 
-    // The pages after tree binding
+    /** @var object The pages after tree binding. */
     private $rootnode;
 
-    // The raw set of pages, untreed.
+    /** @var array The raw set of pages, untreed. */
     private $navipages;
 
+    /** @var array Navidatapages. */
     private $navidatapages;
 
-    // Global settings for local cms plugin
+    /** @var object Global settings for local cms plugin. */
     private $settings;
 
-    function init() {
+    /**
+     * Standard initialization.
+     */
+    public function init() {
         $this->title = get_string('blocktitle', 'block_cms_navigation');
         $this->content_type = BLOCK_TYPE_TEXT;
         $this->navidatapages = null;
     }
 
-    function applicable_formats() {
-        return array('all' => true);
+    /**
+     * Where the block can be added.
+     * @return array
+     */
+    public function applicable_formats() {
+        return ['all' => true];
     }
 
-    function specialization() {
-        // We allow empty titles
+    /**
+     * Instance specialization.
+     */
+    public function specialization() {
+        // We allow empty titles.
         $this->title = isset($this->config->title) ? $this->config->title : '';
     }
 
-    function instance_allow_multiple() {
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
+    public function instance_allow_multiple() {
         return true;
     }
 
-    function is_login_required ( $menuid ) {
+    /**
+     * Is login required.
+     * @param int $menuid
+     * @return mixed
+     */
+    public function is_login_required($menuid ) {
         global $DB;
 
-        return $DB->get_field('local_cms_navi', 'requirelogin', array('id' => $menuid));
+        return $DB->get_field('local_cms_navi', 'requirelogin', ['id' => $menuid]);
     }
 
-    function is_guest_allowed ( $menuid ) {
+    /**
+     * Is guest allowed.
+     * @param int $menuid
+     * @return mixed
+     */
+    public function is_guest_allowed($menuid ) {
         global $DB;
 
-        return $DB->get_field('local_cms_navi', 'allowguest', array('id' => $menuid));
+        return $DB->get_field('local_cms_navi', 'allowguest', ['id' => $menuid]);
     }
 
-    function preferred_width() {
-        // The preferred value is in pixels
+    /**
+     * Preferred width.
+     * @return mixed
+     */
+    public function preferred_width() {
+        // The preferred value is in pixels.
         return 240;
     }
 
-    function hide_header() {
+    /**
+     * Hide header.
+     * @return mixed
+     */
+    public function hide_header() {
         return empty($this->title);
     }
 
-    function has_config() {
+    /**
+     * Tells if the block has global settings.
+     * @return bool
+     */
+    public function has_config() {
         return false;
     }
 
-    function build_menu_tree() {
-        global $CFG;
+    /**
+     * Build menu tree.
+     */
+    public function build_menu_tree() {
 
         if (empty($this->config->menu)) {
             return;
@@ -131,9 +176,12 @@ class block_cms_navigation extends block_base {
 
     /**
      * get master content for the block.
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
      */
-    function get_content() {
-        global $CFG, $USER, $SITE, $COURSE, $OUTPUT, $DB, $PAGE;
+    public function get_content() {
+        global $CFG, $USER, $COURSE, $OUTPUT, $DB, $PAGE;
 
         $systemcontext = context_system::instance();
         $renderer = $PAGE->get_renderer('block_cms_navigation');
@@ -168,14 +216,16 @@ class block_cms_navigation extends block_base {
 
         $coursescopeid = (empty($this->config->forceglobal)) ? $COURSE->id : SITEID;
 
-        // set menuid according to block configuration or if no menu has been configured yet use
-        // the first available menu if it exists
+        // Set menuid according to block configuration or if no menu has been configured yet use
+        // the first available menu if it exists.
         if (!empty($this->config->menu)) {
             $menuid = intval($this->config->menu);
         } else {
             if ($menus = $DB->get_records('local_cms_navi', ['course' => $coursescopeid], 'id ASC')) {
                 $menu = array_pop($menus);
-                if (!isset($this->config)) $this->config = new StdClass();
+                if (!isset($this->config)) {
+                    $this->config = new StdClass();
+                }
                 $this->config->menu = $menuid = $menu->id;
                 $this->instance_config_commit();
             } else {
@@ -192,7 +242,7 @@ class block_cms_navigation extends block_base {
         $menurequirelogin = $this->is_login_required($menuid);
         $menuallowguest   = $this->is_guest_allowed($menuid);
 
-        // no content here
+        // No content here.
         if (($menurequirelogin && !isloggedin()) ||
             ($menurequirelogin && isguestuser() && !$menuallowguest)) {
               return $this->content;
@@ -206,7 +256,7 @@ class block_cms_navigation extends block_base {
 
         // Wrap it inside div element which width you can control
         // with CSS styles in styles.php file.
-        $this->content->text .= "\n" . '<div class="cms-navi">' . "\n";
+        $this->content->text .= "\n".'<div class="cms-navi">'."\n";
         $this->build_menu_tree();
         $this->content->text .= $renderer->render_tree($this->rootnode);
         $this->content->text .= '</div>'."\n";
@@ -215,16 +265,16 @@ class block_cms_navigation extends block_base {
             $toolbar = '';
 
             $stradd = get_string('add');
-            $params = array('id' => $pageid, 'sesskey' => sesskey(), 'parentid' => 0, 'course' => $COURSE->id);
+            $params = ['id' => $pageid, 'sesskey' => sesskey(), 'parentid' => 0, 'course' => $COURSE->id];
             $addlink = new moodle_url('/local/cms/pageadd.php', $params);
             $addicon = $OUTPUT->pix_icon('add', $stradd, 'local_cms');
-            $toolbar .=  '<a title="'.$stradd.'" href="'.$addlink.'" target="reorder">'.$addicon.'</a>';
+            $toolbar .= '<a title="'.$stradd.'" href="'.$addlink.'" target="reorder">'.$addicon.'</a>';
 
             $strreorder = get_string('reorder', 'block_cms_navigation');
-            $reorderlink = new moodle_url('/local/cms/reorder.php', array('source' => $pageid, 'sesskey' => sesskey()));
+            $reorderlink = new moodle_url('/local/cms/reorder.php', ['source' => $pageid, 'sesskey' => sesskey()]);
             $reordericon = $OUTPUT->pix_icon('t/move', $strreorder, 'core');
 
-            $toolbar .=  ' <a title="'.$strreorder.'" href="'.$reorderlink.'" target="reorder">'.$reordericon.'</a>';
+            $toolbar .= ' <a title="'.$strreorder.'" href="'.$reorderlink.'" target="reorder">'.$reordericon.'</a>';
 
             $this->content->footer = $toolbar;
         }
