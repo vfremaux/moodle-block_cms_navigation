@@ -37,4 +37,4 @@ $plugin->release = '4.5.0 (Build 2025011400)';
 $plugin->dependencies = ['local_cms' => '2014031000'];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0004';
+$plugin->codeincrement = '4.5.0005';

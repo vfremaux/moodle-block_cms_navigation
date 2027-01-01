@@ -41,7 +41,6 @@ if (!defined('FRONTPAGECMS')) {
  * Block cms navigation class.
  */
 class block_cms_navigation extends block_base {
-
     /** @var object The pages after tree binding. */
     private $rootnode;
 
@@ -92,7 +91,7 @@ class block_cms_navigation extends block_base {
      * @param int $menuid
      * @return mixed
      */
-    public function is_login_required($menuid ) {
+    public function is_login_required($menuid) {
         global $DB;
 
         return $DB->get_field('local_cms_navi', 'requirelogin', ['id' => $menuid]);
@@ -103,7 +102,7 @@ class block_cms_navigation extends block_base {
      * @param int $menuid
      * @return mixed
      */
-    public function is_guest_allowed($menuid ) {
+    public function is_guest_allowed($menuid) {
         global $DB;
 
         return $DB->get_field('local_cms_navi', 'allowguest', ['id' => $menuid]);
@@ -199,15 +198,17 @@ class block_cms_navigation extends block_base {
         $pagename = optional_param('page', '', PARAM_FILE);
         $pageid   = optional_param('pid', 0, PARAM_INT);
 
-        if (defined('SITEID') &&
+        if (
+            defined('SITEID') &&
                 ($systemcontext->id == $this->instance->parentcontextid) &&
-                        $CFG->slasharguments ) {
+                        $CFG->slasharguments
+        ) {
             /*
              * Support sitelevel slasharguments.
              * in form /index.php/<pagename>
              */
             $relativepath = get_file_argument(basename($_SERVER['SCRIPT_FILENAME']));
-            if (preg_match("/^\/documentation(\/[a-z0-9\_\-]+)/i", $relativepath) ) {
+            if (preg_match("/^\/documentation(\/[a-z0-9\_\-]+)/i", $relativepath)) {
                 $args = explode("/", $relativepath);
                 $pagename = clean_param($args[2], PARAM_FILE);
             }
@@ -230,12 +231,12 @@ class block_cms_navigation extends block_base {
                 $this->instance_config_commit();
             } else {
                 $menuid = 0;
-                $this->content = new StdClass;
+                $this->content = new StdClass();
                 $this->content->text = $OUTPUT->notification('nomenus', 'block_cms_navigation');
             }
         }
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
         $this->content->text = '';
         $this->content->footer = '';
 
@@ -243,14 +244,16 @@ class block_cms_navigation extends block_base {
         $menuallowguest   = $this->is_guest_allowed($menuid);
 
         // No content here.
-        if (($menurequirelogin && !isloggedin()) ||
-            ($menurequirelogin && isguestuser() && !$menuallowguest)) {
+        if (
+            ($menurequirelogin && !isloggedin()) ||
+            ($menurequirelogin && isguestuser() && !$menuallowguest)
+        ) {
               return $this->content;
         }
 
         $this->navidatapages = cms_get_visible_pages(@$this->config->menu);
 
-        if ( empty($pageid) && !empty($pagename) ) {
+        if (empty($pageid) && !empty($pagename)) {
             $pageid = $DB->get_field('local_cms_navi_data', 'pageid', ['pagename' => $pagename, 'naviid' => $menuid]);
         }
 
@@ -280,6 +283,5 @@ class block_cms_navigation extends block_base {
         }
 
         return $this->content;
-
     }
 }

@@ -32,7 +32,6 @@
  * Block cms navigation edit form class.
  */
 class block_cms_navigation_edit_form extends block_edit_form {
-
     /**
      * Specific definition.
      * @param mixed $mform

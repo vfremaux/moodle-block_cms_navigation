@@ -33,7 +33,6 @@
  * Block cms navigation renderer class.
  */
 class block_cms_navigation_renderer extends plugin_renderer_base {
-
     /**
      * Render tree.
      * @param mixed $parentnode
@@ -89,7 +88,7 @@ class block_cms_navigation_renderer extends plugin_renderer_base {
 
                 $target = (!empty($node->url) && !empty($node->target)) ? ' target="'.$node->target.'"' : '';
                 $str .= '<li class="'.$class.'"><a href="'.$baseurl.'"'.$target.'>'.stripslashes($node->title).'</a>'."\n";
-                $level ++;
+                $level++;
                 $str .= $this->render_tree($node);
                 $level--;
             }
